@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import devPilot.backend.dto.UserResponse;
 import devPilot.backend.entity.User;
-import devPilot.backend.repository.UserRepository;
 import devPilot.backend.security.AppUserPrincipal;
 import devPilot.backend.security.CurrentUser;
 import lombok.RequiredArgsConstructor;

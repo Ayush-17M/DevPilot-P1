@@ -26,12 +26,13 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class SecurityConfig {
   
-  private GithubOAuth2UserService githubOAuth2UserService;
-  private  AuthenticationSuccessHandler oauth2SuccessHandler;
-  private  AuthenticationFailureHandler oauth2FailureHandler;
+  private final GithubOAuth2UserService githubOAuth2UserService;
 
   @Bean
-  SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+  SecurityFilterChain securityFilterChain(
+      HttpSecurity http,
+      AuthenticationSuccessHandler oauth2SuccessHandler,
+     AuthenticationFailureHandler oauth2FailureHandler ) throws Exception {
 
     http.
          csrf(csrf -> csrf.disable())
@@ -70,7 +71,7 @@ public class SecurityConfig {
 
   @Bean 
   AuthenticationSuccessHandler oauth2SuccessHandler(
-    @Value("${app.frontend-url}") String frontendUrl) {
+          @Value("${app.frontend.url}") String frontendUrl) {
 
        SimpleUrlAuthenticationSuccessHandler handler = new SimpleUrlAuthenticationSuccessHandler();
        handler.setDefaultTargetUrl(frontendUrl + "/auth/callback");
@@ -79,7 +80,7 @@ public class SecurityConfig {
 
     @Bean 
     AuthenticationFailureHandler oauth2FailureHandler(
-      @Value("${app.frountend-url}") String frontendUrl) {
+               @Value("${app.frontend.url}") String frontendUrl) {
 
         SimpleUrlAuthenticationFailureHandler handler = new SimpleUrlAuthenticationFailureHandler();
 

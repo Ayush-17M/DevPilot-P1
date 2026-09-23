@@ -3,7 +3,6 @@ package devPilot.backend.services;
 import java.util.Map;
 import java.util.UUID;
 
-import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.encrypt.TextEncryptor;
 import org.springframework.stereotype.Service;
@@ -17,10 +16,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class UserService {
   
-  @Autowired 
   private final UserRepository userRepository;
 
-  @Autowired
   private final TextEncryptor tokenEncryptor;
 
   @Transactional(readOnly = true)
