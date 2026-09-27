@@ -10,6 +10,7 @@ import org.springframework.security.crypto.encrypt.TextEncryptor;
 @Configuration 
 public class CryptoConfig {
   @Bean 
+  @SuppressWarnings("deprecation")
   TextEncryptor tokenEncryptor(
     @Value ("${app.token-encryptor-password}") String passString,
     @Value ("${app.token-encryptor-salt}") String salt ) {

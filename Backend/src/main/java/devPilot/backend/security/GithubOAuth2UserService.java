@@ -9,10 +9,12 @@ import org.springframework.stereotype.Service;
 
 import devPilot.backend.entity.User;
 import devPilot.backend.services.UserService;
+import lombok.RequiredArgsConstructor;
 
 @Service 
+@RequiredArgsConstructor
 public class GithubOAuth2UserService implements OAuth2UserService<OAuth2UserRequest, OAuth2User> {
-  private final UserService userService = null;
+  private final UserService userService;
   private final DefaultOAuth2UserService delegate = new DefaultOAuth2UserService();
 
   @Override 
@@ -22,8 +24,8 @@ public class GithubOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
     String accessToken = userRequest.getAccessToken().getTokenValue();
     String scopes = userRequest.getAccessToken().getScopes() != null ? String.join(",", userRequest.getAccessToken().getScopes()) : "read:user,repo";
 
-    User user = userService.upsertFromGitHub(githubUser.getAttribute(scopes), accessToken, scopes);
+    User user = userService.upsertFromGitHub(githubUser.getAttributes(), accessToken, scopes);
 
-    return new AppUserPrincipal(user, githubUser.getAttribute(scopes));
+    return new AppUserPrincipal(user, githubUser.getAttributes());
   }
 }

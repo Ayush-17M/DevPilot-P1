@@ -17,11 +17,11 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping ("/api/auth")
 @RequiredArgsConstructor 
 public class AuthController {
-  private CurrentUser currentUser;
+  private final CurrentUser currentUser;
 
   @GetMapping ("/login-url")
   public Map<String,String> loginurl() {
-    return Map.of("url", "/oauth2/authrization/github");
+    return Map.of("url", "/oauth2/authorization/github");
   }
 
   @GetMapping ("/me")

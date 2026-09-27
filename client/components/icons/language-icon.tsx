@@ -1,24 +1,90 @@
-import type { SVGProps } from "react"
+import type { SVGProps } from "react";
+import type { IconType } from "react-icons";
+import {
+  SiClojure,
+  SiCss,
+  SiDocker,
+  SiElixir,
+  SiGo,
+  SiJavascript,
+  SiPython,
+  SiRust,
+  SiTypescript,
+} from "react-icons/si";
+import { Code2 } from "lucide-react";
 
-export function LanguageIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18" />
-      <path d="M12 3c2.8 2.5 4.2 5.7 4.2 9S14.8 18.5 12 21c-2.8-2.5-4.2-5.7-4.2-9S9.2 5.5 12 3Z" />
-      <path d="M7.5 7.5c1.1 1.2 2.3 1.8 4.5 1.8s3.4-.6 4.5-1.8" />
-      <path d="M7.5 16.5c1.1-1.2 2.3-1.8 4.5-1.8s3.4.6 4.5 1.8" />
-    </svg>
-  )
+import { cn } from "@/lib/utils";
+
+type LanguageConfig = {
+  Icon: IconType;
+  bg: string;
+  iconClass: string;
+};
+
+export const LANGUAGE_MAP: Record<string, LanguageConfig> = {
+  JavaScript: {
+    Icon: SiJavascript,
+    bg: "bg-[#F7DF1E]",
+    iconClass: "text-[#323330]",
+  },
+  TypeScript: {
+    Icon: SiTypescript,
+    bg: "bg-[#3178C6]",
+    iconClass: "text-white",
+  },
+  Python: {
+    Icon: SiPython,
+    bg: "bg-[#3776AB]",
+    iconClass: "text-white",
+  },
+  Java: {
+    Icon: Code2,
+    bg: "bg-[#ED8B00]",
+    iconClass: "text-white",
+  },
+  Go: {
+    Icon: SiGo,
+    bg: "bg-[#00ADD8]",
+    iconClass: "text-white",
+  },
+  Rust: {
+    Icon: SiRust,
+    bg: "bg-[#CE422B]",
+    iconClass: "text-white",
+  },
+  CSS: {
+    Icon: SiCss,
+    bg: "bg-[#1572B6]",
+    iconClass: "text-white",
+  },
+  Docker: {
+    Icon: SiDocker,
+    bg: "bg-[#2496ED]",
+    iconClass: "text-white",
+  },
+  Elixir: {
+    Icon: SiElixir,
+    bg: "bg-[#6E4A7E]",
+    iconClass: "text-white",
+  },
+  Clojure: {
+    Icon: SiClojure,
+    bg: "bg-[#5881D8]",
+    iconClass: "text-white",
+  },
+};
+
+type LanguageIconProps = SVGProps<SVGSVGElement> & {
+  language?: string;
+};
+
+export function LanguageIcon({
+  language = "JavaScript",
+  className,
+  ...props
+}: LanguageIconProps) {
+  const config = LANGUAGE_MAP[language] ?? LANGUAGE_MAP.JavaScript;
+  const Icon = config.Icon;
+
+  return <Icon className={cn("size-5", config.iconClass, className)} {...props} />;
 }
-
-export default LanguageIcon

@@ -2,6 +2,7 @@ package devPilot.backend.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -18,6 +19,8 @@ import devPilot.backend.security.GithubOAuth2UserService;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import lombok.RequiredArgsConstructor;
 
@@ -25,6 +28,7 @@ import lombok.RequiredArgsConstructor;
 @EnableWebSecurity 
 @RequiredArgsConstructor 
 public class SecurityConfig {
+     private static final Logger LOGGER = LoggerFactory.getLogger(SecurityConfig.class);
   
   private final GithubOAuth2UserService githubOAuth2UserService;
 
@@ -34,8 +38,9 @@ public class SecurityConfig {
       AuthenticationSuccessHandler oauth2SuccessHandler,
      AuthenticationFailureHandler oauth2FailureHandler ) throws Exception {
 
-    http.
-         csrf(csrf -> csrf.disable())
+    http
+         .cors(Customizer.withDefaults())
+         .csrf(csrf -> csrf.disable())
          .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
          
          .authorizeHttpRequests(auth -> auth
@@ -82,9 +87,9 @@ public class SecurityConfig {
     AuthenticationFailureHandler oauth2FailureHandler(
                @Value("${app.frontend.url}") String frontendUrl) {
 
-        SimpleUrlAuthenticationFailureHandler handler = new SimpleUrlAuthenticationFailureHandler();
-
-        handler.setDefaultFailureUrl(frontendUrl + "/login?error=oauth_failed");
-        return handler;
+                    return (request, response, exception) -> {
+                         LOGGER.error("GitHub OAuth authentication failed", exception);
+                         response.sendRedirect(frontendUrl + "/login?error=oauth_failed");
+                    };
       }
 }
