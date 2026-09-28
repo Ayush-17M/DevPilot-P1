@@ -16,7 +16,6 @@ import org.springframework.security.web.authentication.SimpleUrlAuthenticationSu
 
 import devPilot.backend.security.GithubOAuth2UserService;
 
-import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.slf4j.Logger;
