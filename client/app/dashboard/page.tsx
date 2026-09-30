@@ -1,38 +1,16 @@
 "use client";
-import { useCurrentUser } from "@/hooks/use-auth";
-import { Button } from "@/components/ui/button";
-import { UserRound } from "lucide-react";
 
-const DashboardPage = () => {
-  const { data: user, isLoading } = useCurrentUser();
-  
+import { RequireAuth } from "@/components/providers/require-auth";
+import { AppShell } from "@/components/layout/app-shell";
+
+export default function DashboardPage() {
   return (
-    <div className="flex min-h-svh items-start justify-end p-6">
-      <Button variant="outline" disabled={isLoading}>
-        {user?.avatarUrl ? (
-          <span
-            aria-hidden="true"
-            className="size-5 rounded-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${user.avatarUrl})` }}
-          />
-        ) : (
-          <UserRound aria-hidden="true" />
-        )}
-        <span>
-          {isLoading
-            ? "Loading..."
-            : user
-              ? `${user.displayName} · @${user.githubUsername}`
-              : "User"}
-        </span>
-        {user && (
-          <span className="sr-only">
-            GitHub ID {user.githubId}, user ID {user.id}
-          </span>
-        )}
-      </Button>
-    </div>
-  )
+    <RequireAuth>
+      <AppShell hideHeader>
+        <div className="fles min-h-svh items-center justify-center">
+          <h1 className="text-2xl fount-bold">Welcome to DevPilot</h1>
+        </div>
+      </AppShell>
+    </RequireAuth>
+  );
 }
-
-export default DashboardPage;

@@ -13,6 +13,7 @@ import org.springframework.security.web.authentication.AuthenticationFailureHand
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
+import org.springframework.web.cors.CorsConfigurationSource;
 
 import devPilot.backend.security.GithubOAuth2UserService;
 
@@ -30,6 +31,7 @@ public class SecurityConfig {
      private static final Logger LOGGER = LoggerFactory.getLogger(SecurityConfig.class);
   
   private final GithubOAuth2UserService githubOAuth2UserService;
+  private final CorsConfigurationSource corsConfigurationSource;
 
   @Bean
   SecurityFilterChain securityFilterChain(
@@ -38,7 +40,7 @@ public class SecurityConfig {
      AuthenticationFailureHandler oauth2FailureHandler ) throws Exception {
 
     http
-         .cors(Customizer.withDefaults())
+         .cors(cors -> cors.configurationSource(corsConfigurationSource))
          .csrf(csrf -> csrf.disable())
          .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
          

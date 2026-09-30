@@ -36,14 +36,18 @@ export async function apiFetch<T>(
   path: string,
   init?: RequestInit
 ): Promise<T> {
-  const res = await fetch(`${getApiBaseUrl()}${path}`, {
-    ...init,
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
+const url = `${getApiBaseUrl()}${path}`;
+
+console.log("API URL:", url);
+
+const res = await fetch(url, {
+  ...init,
+  credentials: "include",
+  headers: {
+    "Content-Type": "application/json",
+    ...(init?.headers ?? {}),
+  },
+});
 
   if (!res.ok) {
     throw new ApiError(res.status, await parseError(res));
