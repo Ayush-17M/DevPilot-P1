@@ -36,6 +36,7 @@ public class GithubApiClient {
           .uri(uriBuilder -> uriBuilder
               .path("/user/repos")
               .queryParam("affiliation", "owner, collaborator, organization_member")
+              .queryParam("sort", "updated")
               .queryParam("per_page", 100)
               .queryParam("page", currentPage)
               .build())

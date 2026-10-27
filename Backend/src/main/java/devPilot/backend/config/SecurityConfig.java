@@ -1,8 +1,9 @@
 package devPilot.backend.config;
 
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -16,22 +17,23 @@ import org.springframework.security.web.authentication.SimpleUrlAuthenticationSu
 import org.springframework.web.cors.CorsConfigurationSource;
 
 import devPilot.backend.security.GithubOAuth2UserService;
-
-
-import org.springframework.beans.factory.annotation.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import lombok.RequiredArgsConstructor;
-
 @Configuration 
 @EnableWebSecurity 
-@RequiredArgsConstructor 
 public class SecurityConfig {
      private static final Logger LOGGER = LoggerFactory.getLogger(SecurityConfig.class);
   
   private final GithubOAuth2UserService githubOAuth2UserService;
   private final CorsConfigurationSource corsConfigurationSource;
+
+  public SecurityConfig(
+      GithubOAuth2UserService githubOAuth2UserService,
+      @Qualifier("devPilotCorsConfigurationSource") CorsConfigurationSource corsConfigurationSource) {
+    this.githubOAuth2UserService = githubOAuth2UserService;
+    this.corsConfigurationSource = corsConfigurationSource;
+  }
 
   @Bean
   SecurityFilterChain securityFilterChain(
