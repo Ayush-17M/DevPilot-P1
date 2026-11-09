@@ -23,13 +23,12 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class RepoService {
   
-  private final AuthController authController;
   private final RepositoryRepository repositoryRepository;
   private final UserService userService;
   private final GithubApiClient githubApiClient;
 
-  @Transactional 
-  private List<RepositoryResponse> syncAndListRepo(UUID userId) {
+  @Transactional
+  public List<RepositoryResponse> syncAndListRepo(UUID userId) {
     User user = userService.requiredById(userId);
     String token = userService.decryptAccessToken(user);
     List<Map<String, Object>> remoteRepos = githubApiClient.listUserRepos(token);
