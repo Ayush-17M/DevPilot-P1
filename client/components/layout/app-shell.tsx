@@ -113,17 +113,17 @@ export function AppShell({
 
         <SidebarFooter className="border-t p-3">
           <DropdownMenu>
-            <DropdownMenuTrigger>
-              <Button variant="ghost" className="w-full justify-start gap-3 px-2">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={user?.avatarUrl ?? ""} alt={user?.displayName ?? "User"} />
-                  <AvatarFallback>{user?.displayName?.slice(0, 2).toUpperCase() ?? "U"}</AvatarFallback>
-                </Avatar>
-                <div className="flex min-w-0 flex-1 flex-col items-start text-left">
-                  <span className="truncate text-sm font-medium">{user?.displayName ?? "User"}</span>
-                  <span className="truncate text-xs text-muted-foreground">@{user?.githubUsername ?? ""}</span>
-                </div>
-              </Button>
+            <DropdownMenuTrigger
+              render={<Button variant="ghost" className="w-full justify-start gap-3 px-2" />}
+            >
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={user?.avatarUrl ?? ""} alt={user?.displayName ?? "User"} />
+                <AvatarFallback>{user?.displayName?.slice(0, 2).toUpperCase() ?? "U"}</AvatarFallback>
+              </Avatar>
+              <div className="flex min-w-0 flex-1 flex-col items-start text-left">
+                <span className="truncate text-sm font-medium">{user?.displayName ?? "User"}</span>
+                <span className="truncate text-xs text-muted-foreground">@{user?.githubUsername ?? ""}</span>
+              </div>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>

@@ -105,6 +105,5 @@ public class Repository {
       indexStatus = IndexStatus.PENDING;
     }
   }
-   
-
+  
 }
