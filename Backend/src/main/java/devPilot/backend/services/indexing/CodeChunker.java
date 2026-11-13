@@ -10,9 +10,6 @@ import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import devPilot.backend.services.ai.RagSettings;
-
-
 
 @Component 
 public class CodeChunker {
