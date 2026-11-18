@@ -6,6 +6,7 @@ import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import devPilot.backend.dto.CreateChatSessionRequest;
+import devPilot.backend.entity.ChatSession;
 import devPilot.backend.entity.IndexStatus;
 import devPilot.backend.entity.Repository;
 import devPilot.backend.repository.ChatMessageRepository;
@@ -39,7 +40,7 @@ public class ChatService {
         String title = request.title()
  != null && !request.title().isBlank() ? request.title() : "Chat with" + repo.getFullName();
  
-        ChatSession session = ChatSession.builder()
+        ChatSession session = ChatSession.builder();
     }
 
 }
