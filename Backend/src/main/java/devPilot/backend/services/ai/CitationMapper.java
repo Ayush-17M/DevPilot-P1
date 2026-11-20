@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
 
 import devPilot.backend.dto.CitationDto;
 import lombok.RequiredArgsConstructor;
@@ -56,6 +57,17 @@ public class CitationMapper {
             return jsonMapper.writeValueAsString(citations);
         } catch (JacksonException e) {
             return "[]";
+        }
+    }
+
+    public List<CitationDto> fromJson(String json) {
+        if (json == null || json.isBlank()) {
+            return List.of();
+        }
+        try {
+            return jsonMapper.readValue(json, new TypeReference<List<CitationDto>>() {});
+        } catch (JacksonException e) {
+            return List.of();
         }
     }
 

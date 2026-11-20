@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import devPilot.backend.dto.CitationDto;
+import devPilot.backend.dto.ChatMessageResponse;
 import devPilot.backend.entity.ChatMessage;
 import devPilot.backend.entity.MessageRole;
 import devPilot.backend.repository.ChatMessageRepository;
@@ -26,7 +27,7 @@ public class ChatStreamHandler {
     
     public SseEmitter stream(
         UUID sessionId,
-        ChatMessageRepository saveUserMessage,
+        ChatMessageResponse saveUserMessage,
         List<CitationDto> citations,
         String systemPrompt,
         String userPrompt) {
@@ -52,7 +53,7 @@ public class ChatStreamHandler {
                                emitter.completeWithError(err);
                           })
                           .doOnComplete(() -> completeStream(
-                             emitter, sessionId, fullReply, citationMapper))
+                             emitter, sessionId, fullReply, citations))
                           .subscribe();
             } catch (Exception ex) {
                 emitter.completeWithError(ex);
@@ -95,12 +96,4 @@ public class ChatStreamHandler {
             }
     }
 
-    private ChatMessageRepository toMessageRepository(ChatMessage message) {
-        return new ChatMessageRepository(
-                  message.getId(),
-                  message.getRole(),
-                  message.getContent(),
-                  citationMapper.fromJson(message.getCitations()),
-                  message.getCreatedAt());
-     }
 }
