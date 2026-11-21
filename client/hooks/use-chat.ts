@@ -25,5 +25,4 @@ export function useChatMessages(sessionId: string | null) {
         queryFn: () => api.getMessages(sessionId!),
         enabled: Boolean(sessionId),
     });
-
 }
