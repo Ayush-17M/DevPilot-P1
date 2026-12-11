@@ -74,6 +74,16 @@ public class ChatService {
                 .orElseThrow(() -> new NotFoundException("Chat session not found"));
     }
 
+    @Transactional(readOnly = true)
+    public List<ChatMessageResponse> listMessages(UUID userId, UUID sessionId) {
+        requireSession(userId, sessionId);
+        return chatMessageRepository
+                .findBySessionIdOrderByCreatedAtAsc(sessionId)
+                .stream()
+                .map(this::toMessageResponse)
+                .toList();
+    }
+
     public SseEmitter streamReply(UUID userId, UUID sessionId, String userContent) {
         ChatSession session = requireSession(userId, sessionId);
         Repository repo = repoService.requireOwned(session.getRepositoryId(), userId);

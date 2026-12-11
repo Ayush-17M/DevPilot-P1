@@ -3,7 +3,6 @@ package devPilot.backend.controllers;
 import java.util.List;
 import java.util.UUID;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import devPilot.backend.dto.ChatMessageRequest;
+import devPilot.backend.dto.ChatMessageResponse;
 import devPilot.backend.dto.ChatSessionReponse;
 import devPilot.backend.dto.CreateChatSessionRequest;
 import devPilot.backend.security.CurrentUser;
@@ -45,10 +45,10 @@ public class ChatController {
     }
 
     @GetMapping("/sessions/{id}")
-    public List<ChatSessionReponse> getMessage(
+    public List<ChatMessageResponse> getMessages(
             @PathVariable UUID id) {
         UUID userId = currentUser.require().getId();
-        return chatService.listSessions(userId, id);
+        return chatService.listMessages(userId, id);
     }
 
     @PostMapping(

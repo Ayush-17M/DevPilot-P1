@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class GithubApiClient {
 
-  private static final String API_BASE = "http://api.github.com";
+  private static final String API_BASE = "https://api.github.com";
   private static final ParameterizedTypeReference<List<Map<String, Object>>> LIST_MAP = new ParameterizedTypeReference<>() {
   };
 
@@ -35,7 +35,7 @@ public class GithubApiClient {
           .get()
           .uri(uriBuilder -> uriBuilder
               .path("/user/repos")
-              .queryParam("affiliation", "owner, collaborator, organization_member")
+              .queryParam("affiliation", "owner,collaborator,organization_member")
               .queryParam("sort", "updated")
               .queryParam("per_page", 100)
               .queryParam("page", currentPage)
@@ -59,7 +59,7 @@ public class GithubApiClient {
 
     return client(accessToken)
            .get()
-           .uri("/repos/{owner}/{repo}/git/tree/{branch}?recursive=1", owner, repo, branch)
+           .uri("/repos/{owner}/{repo}/git/trees/{branch}?recursive=1", owner, repo, branch)
            .retrieve()
            .body(MAP);
   }

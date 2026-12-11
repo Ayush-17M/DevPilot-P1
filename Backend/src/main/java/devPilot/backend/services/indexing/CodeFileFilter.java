@@ -41,7 +41,6 @@ public class CodeFileFilter {
         "pnpm-lock.yaml",
         "composer.lock",
         "cargo.lock",
-        "cargo.lock",
         "poetry.lock"
     );
 

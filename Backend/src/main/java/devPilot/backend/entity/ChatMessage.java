@@ -20,7 +20,7 @@ import lombok.Builder;
 
 
 @Entity 
-@Table(name = "chat_sessions")
+@Table(name = "chat_messages")
 @Getter 
 @Setter 
 @NoArgsConstructor 
