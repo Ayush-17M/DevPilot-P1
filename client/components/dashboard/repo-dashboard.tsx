@@ -9,7 +9,7 @@ import { useRefreshRepo, useRepos, useStartIndexing } from "@/hooks/use-repo";
 import { RepoCard } from "./repo-card";
 
 export function RepoDashboard() {
-  const { data: repos = [], isLoading } = useRepos();
+  const { data: repos = [], isLoading, isError } = useRepos();
   const refresh = useRefreshRepo();
   const startIndex = useStartIndexing();
 
@@ -37,13 +37,22 @@ export function RepoDashboard() {
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">Fetching your repos...</CardContent>
         </Card>
+      ) : isError ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Could not load repositories</CardTitle>
+          </CardHeader>
+          <CardContent className="text-sm text-muted-foreground">
+            Check your backend and GitHub connection, then try refreshing.
+          </CardContent>
+        </Card>
       ) : repos.length === 0 ? (
         <Card>
           <CardHeader>
             <CardTitle>No repositories</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
-            <p>You have no repositories synced yet.</p>
+            <p>No repositories were returned for this GitHub account. Check the app&apos;s repository access, then try refreshing.</p>
             <Button size="sm" onClick={() => startIndex.mutate("demo")} disabled>
               Start indexing
             </Button>

@@ -66,18 +66,28 @@ export function IndexingState({
             <Loader2 className="animate-spin text-primary" />
           </EmptyMedia>
           <EmptyTitle>
-            {indexStatus === "INDEXING" ? "Indexing repository" : "Repository queued for indexing"}
+            {indexStatus === "INDEXING"
+              ? filesTotal > 0 ? "Indexing repository" : "Preparing repository files"
+              : "Repository queued for indexing"}
           </EmptyTitle>
           <EmptyDescription>
-            {filesProcessed} / {filesTotal} files processed
+            {filesTotal > 0 ? `${filesProcessed} / ${filesTotal} files processed` : "Waiting for the repository file list"}
             {chunkCount > 0 ? ` • ${chunkCount} chunks ready` : ""}
           </EmptyDescription>
         </EmptyHeader>
 
         <Progress value={progress} aria-label="Repository indexing progress" className="w-full max-w-sm" />
 
-        <Button variant="outline" onClick={retryIndexing} disabled={indexMutation.isPending}>
-          {indexMutation.isPending ? "Starting..." : "Index now"}
+        <Button
+          variant="outline"
+          onClick={retryIndexing}
+          disabled={indexMutation.isPending || indexStatus === "INDEXING"}
+        >
+          {indexMutation.isPending
+            ? "Starting..."
+            : indexStatus === "INDEXING"
+              ? "Indexing..."
+              : "Index now"}
         </Button>
       </Empty>
     );

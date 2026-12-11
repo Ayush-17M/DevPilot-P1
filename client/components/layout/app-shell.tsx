@@ -19,7 +19,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
-import { Separator } from "../ui/separator";
 import {
   Sidebar,
   SidebarContent,
@@ -29,24 +28,13 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
-  SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import {
-  dashboardNavGrouts,
-  isDashbordNavActive
+  dashboardNavGrouts
 } from "@/lib/dashboard-nav";
 import { cn } from "@/lib/utils";
-import { Children } from "react";
-
-type AppShellProps = {
-  children: React.ReactNode;
-  title?: string;
-  description?: string;
-  actions?: React.ReactNode;
-  hideHeader?: boolean;
-};
 
 export function AppShell({
   children,
